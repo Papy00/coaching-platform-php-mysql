@@ -1,0 +1,168 @@
+/* search.css */
+
+/* Generale */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f7fc;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+nav {
+    background-color: #007bff;
+    padding: 10px 0;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+    color: #ffffff !important;
+    font-size: 1.1rem;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #d1e7fd !important;
+}
+
+/* Main Container */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Form di ricerca */
+.input-group {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+#search {
+    border-radius: 30px;
+    border: 1px solid #ccc;
+    padding: 12px;
+    font-size: 1.1rem;
+}
+
+button[type="submit"] {
+    border-radius: 30px;
+    background-color: #007bff;
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Risultati della ricerca */
+.list-group-item {
+    border-radius: 10px;
+    background-color: #ffffff;
+    margin-bottom: 20px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.list-group-item img {
+    border-radius: 50%;
+    margin-right: 20px;
+}
+
+.list-group-item .ms-3 {
+    flex: 1;
+}
+
+.list-group-item h5 {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.list-group-item p {
+    font-size: 1rem;
+    color: #555;
+}
+
+.list-group-item button {
+    border-radius: 30px;
+    background-color: #28a745;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.list-group-item button:hover {
+    background-color: #218838;
+}
+
+/* Nessun risultato trovato */
+.alert {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-radius: 5px;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+/* Footer */
+footer {
+    background-color: #343a40;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+footer .container {
+    max-width: 900px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .input-group {
+        width: 100%;
+        margin: 0 auto 20px;
+    }
+
+    .list-group-item {
+        padding: 15px;
+    }
+
+    .list-group-item img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .list-group-item h5 {
+        font-size: 1.2rem;
+    }
+}

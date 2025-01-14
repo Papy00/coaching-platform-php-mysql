@@ -1,0 +1,156 @@
+Istruzioni Dettagliate per l'Installazione, Configurazione e Lancio di Test del Progetto Coaching Platform
+
+1. Prerequisiti
+
+Prima di iniziare, assicurati di avere il seguente software installato sul tuo computer:
+
+- PHP (versione 7.4 o superiore)
+- MySQL (o MariaDB)
+- Un server web (come Apache)
+- XAMPP (facilita l'installazione di PHP, MySQL e Apache in un solo pacchetto)
+- Un editor di testo (Notepad++)
+- Browser Web (Chrome, Firefox, Safari, etc.)
+
+---
+
+2. Installazione del Progetto
+
+2.1. Scaricare il progetto
+
+1. Scarica i file del progetto Coaching Platform dal repository (se non l'hai già fatto). Come ?
+   - Scarica comeZIP e decomprimilo.
+   - Usa Git per clonare il repository: 
+     ```bash
+     git clone https://github.com/tuo-username/coaching-platform.git
+     ```
+
+2. Copia la cartella del progetto nella directory `htdocs` di XAMPP. In genere la cartella di XAMPP si trova in `C:\xampp\htdocs\
+---
+
+3. Configurazione del Database
+
+3.1. Creazione del Database MySQL
+
+1. Apri phpMyAdmin: Vai al browser e inserisci l'URL `http://localhost/phpmyadmin`.
+2. Crea un nuovo database:
+   - Nella sezione "Database", inserisci un nome per il tuo database (es. `coaching_platform`).
+   - Clicca su Crea.
+
+3.2. Importa la Struttura del Database
+
+1. Nella pagina di phpMyAdmin, seleziona il database che hai appena creato.
+2. Vai alla scheda Importa.
+3. Seleziona il file SQL che contiene la struttura delle tabelle (fornito nel progetto).
+4. Clicca su Esegui per caricare la struttura nel database.
+
+Il file SQL dovrebbe contenere le tabelle che ho descritto in precedenza (ad esempio: `coach_mentor`, `feedback`, `messages`, ecc.).
+
+3.3. Configurazione dei Dati di Connessione al Database
+
+1. Nella cartella principale del progetto, c'è un file chiamato `includes/db.php` (o un nome simile).
+2. Modifica il file con i dettagli del mio database, ad esempio:
+
+   ```php
+   <?php
+   $host = 'localhost'; // Nome dell'host (localhost per server locale)
+   $db = 'coaching_platform'; // Nome del database che hai creato
+   $user = 'root'; // Il nome utente per MySQL (di solito 'root' su XAMPP/WAMP)
+   $pass = ''; // La password per l'utente MySQL (di solito vuota su XAMPP/WAMP)
+
+   try {
+       $pdo = new PDO("mysql:host=$host;dbname=$db", $user, $pass);
+       $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+   } catch (PDOException $e) {
+       echo 'Connessione fallita: ' . $e->getMessage();
+   }
+   ?>
+   ```
+
+3.4. Verifica la Connessione al Database
+
+1. Per verificare che la connessione al database funzioni, bisogna accedere al mio server web locale (di solito `http://localhost/`) e provare ad aprire il file di configurazione, come `db.php`, nel tuo browser.
+  
+4. Configurazione delle Dipendenze e Librerie Esterni
+
+4.1. Aggiungere le Librerie esterne (Bootstrap, jQuery, ecc.)
+
+1. Bootstrap: La maggior parte delle librerie frontend, come **Bootstrap per il design responsivo, sono già inclusi tramite CDN nei file `index.php` e `dashboard.php`. Se vuoi scaricare i file direttamente per l'uso offline, segui i passi qui sotto.
+
+   - CSS di Bootstrap:
+     - Scarica il file CSS di Bootstrap dal [sito ufficiale](https://getbootstrap.com/docs/5.3/getting-started/download/) e salvalo nella cartella `css/` del progetto.
+     - Modifica il file HTML per caricare il file scaricato anziché utilizzare il CDN.
+
+   - JavaScript di Bootstrap:
+     - Scarica il file JavaScript da (https://getbootstrap.com/docs/5.3/getting-started/download/) e salvalo nella cartella `js/`.
+
+2. jQuery (se necessario per funzioni aggiuntive):
+   - Puoi anche scaricare jQuery da(https://jquery.com/download/) e includerlo nei tuoi file. Tuttavia, se usi il CDN, non è necessario scaricarlo.
+
+
+5. Configurazione delle Funzionalità del Progetto
+
+5.1. Registrazione e Login Utente
+
+1. Creazione degli utenti:
+   - Puoi registrare manualmente gli utenti direttamente nel database (tabella `utente`) o permettere agli utenti di registrarsi tramite l'interfaccia di registrazione.
+   - Assicurati che le password vengano gestite in modo sicuro, ad esempio utilizzando `password_hash()` in PHP.
+
+2. Login dell'utente:
+   - Il file `login.php` deve gestire l'autenticazione degli utenti. Verifica che i campi di login (`email`, `password`) siano correttamente associati alla tabella `utente` nel database.
+
+5.2. Videochiamate
+
+1. Se desideri testare le videochiamate, assicurati che WEBRTC sia funzionante ed configurato correttamente seguendo tutorial.
+### **5.3. Prenotazione delle Sessioni**
+
+1. La prenotazione delle sessioni deve essere gestita dal file `prenotazione.php`. Quando un utente prenota una sessione, i dettagli della sessione vengono salvati nella tabella `prenotazioni`.
+2. Dopo aver prenotato una sessione, invia una notifica via email per confermare la prenotazione, usando una libreria come PHPMailer per inviare le email.
+
+5.4. Feedback e Recensioni
+
+1. Dopo ogni sessione, gli utenti possono fornire un feedback tramite il modulo presente nella dashboard. I dati verranno salvati nella tabella `feedback`.
+
+---
+
+6. Esecuzione dei Test
+
+6.1. Test della Registrazione e Login
+
+1. Test di registrazione: 
+   - Prova a registrare un utente come cliente, coach o mentor.
+   - Verifica che il profilo venga correttamente salvato nel database.
+
+2. Test di login:
+   - Accedi con le credenziali dell'utente registrato.
+   - Assicurati che la sessione venga gestita correttamente e che l'utente venga reindirizzato alla dashboard.
+
+6.2. Test della Prenotazione e Sessione
+
+1. Prenotazione di una sessione: 
+   - Prenota una sessione con un coach o mentor.
+   - Verifica che la sessione venga registrata correttamente nel database.
+
+2. Test videochiamata: 
+   - Avvia una videochiamata programmata.
+   - Controlla che il link della videochiamata funzioni correttamente.
+
+6.3. Test Feedback e Recensioni
+
+1. Dopo una sessione, fornisci un feedback.
+2. Verifica che il feedback venga registrato nel database e che la valutazione venga visualizzata correttamente nella dashboard dell'utente.
+
+---
+7. Lancio dell'Applicazione
+
+Una volta completati i test e verificato che tutto funzioni correttamente, puoi avviare il progetto su un server di produzione.
+
+1. Carica i file su un server web.
+2. Configura il database di produzione.
+3. Assicurati che le credenziali di accesso siano sicure (e.g., password cifrate).
+4. Monitora le performance e l'uso del sistema.
+
+---
+
+Queste sono le istruzioni dettagliate per l'installazione, configurazione e lancio della mia app "Co
+
+aching Platform".

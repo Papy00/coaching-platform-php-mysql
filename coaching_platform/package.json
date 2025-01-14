@@ -1,0 +1,19 @@
+{
+  "name": "webrtc-video-call",
+  "version": "1.0.0",
+  "description": "Un'app per videochiamate in tempo reale tra coach, mentor e utenti utilizzando WebRTC e Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "socket.io": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "author": "Il Tuo Nome",
+  "license": "MIT"
+}

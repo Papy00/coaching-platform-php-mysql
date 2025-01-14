@@ -1,0 +1,214 @@
+/* Reset base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+/* Header e navigazione */
+header {
+    background-color: #333;
+    color: white;
+    padding: 15px 0;
+}
+
+header nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+header nav ul li {
+    margin: 0 15px;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+header nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Main container */
+.container {
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Titoli */
+h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Form di invio messaggi */
+form {
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1rem;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+form button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+form button:hover {
+    background-color: #45a049;
+}
+
+/* Barra di ricerca */
+form input[type="text"] {
+    width: 80%;
+    display: inline-block;
+}
+
+form button[type="submit"] {
+    width: 15%;
+    display: inline-block;
+}
+
+form input[type="text"], form button[type="submit"] {
+    margin-right: 5px;
+}
+
+/* Messaggi */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.unread {
+    background-color: #e8f5e9;
+    font-weight: bold;
+    border-left: 3px solid #4CAF50;
+}
+
+.read {
+    background-color: #f1f1f1;
+    font-style: italic;
+}
+
+li a {
+    text-decoration: none;
+    color: #007BFF;
+    font-size: 0.9rem;
+}
+
+li a:hover {
+    text-decoration: underline;
+}
+
+/* Stile per i piccoli dettagli (timestamp) */
+small {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* Layout responsivo */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    form input, form textarea {
+        width: 100%;
+    }
+
+    form input[type="text"] {
+        width: 70%;
+    }
+
+    form button[type="submit"] {
+        width: 25%;
+    }
+
+    li {
+        flex-direction: column;
+        text-align: left;
+    }
+
+    li small {
+        margin-top: 5px;
+    }
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 40px;
+}
+
+footer p {
+    font-size: 0.9rem;
+}
+
+/* Bottoni per il logout e le altre azioni */
+button {
+    background-color: #FF5733;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e04d28;
+}

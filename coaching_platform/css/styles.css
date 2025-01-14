@@ -1,0 +1,246 @@
+/* styles.css */
+
+/* Impostazioni di base */
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* Banner informativo */
+.banner-info {
+    background-color: #ffeb3b;
+    color: #333;
+    text-align: center;
+    padding: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Forza la visibilità di tutti i link */
+a {
+    color: #4CAF50 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    text-decoration: none;
+    display: inline-block !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+a:hover {
+    color: #333 !important;
+}
+
+/* Contenitore centrale */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Navbar */
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    font-size: 1.1em;
+    font-weight: 500;
+    padding: 10px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #333;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #4CAF50;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3em;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1.3em;
+    font-weight: 400;
+}
+
+/* Sezione del contenuto principale */
+main {
+    padding: 40px 0;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    font-size: 2.5em;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 2em;
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+/* Sezione "Chi siamo" */
+.about-section,
+.team-section {
+    margin: 60px 0;
+    padding: 40px 0;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+}
+
+.about-section h2, .team-section h2 {
+    font-size: 2.5em;
+    color: #4CAF50;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin-left: 20px;
+}
+
+ul li {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+.team-section p {
+    font-style: italic;
+    font-size: 1.1em;
+    color: #666;
+}
+
+/* Pulsanti */
+.btn {
+    display: inline-block;
+    font-size: 1.1em;
+    font-weight: 500;
+    padding: 12px 24px;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.btn-primary {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #45a049;
+}
+
+.btn-secondary {
+    background-color: #f1f1f1;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.btn-secondary:hover {
+    background-color: #ddd;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 1.1em;
+}
+
+footer ul {
+    padding-left: 0;
+    list-style-type: none;
+    margin: 20px 0 0 0;
+    display: flex;
+    justify-content: center;
+}
+
+footer ul li {
+    margin-left: 20px;
+}
+
+footer ul li a {
+    color: #f4f4f4;
+}
+
+footer ul li a:hover {
+    color: #4CAF50;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5em;
+    }
+
+    header p {
+        font-size: 1.1em;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .navbar-collapse {
+        text-align: center;
+    }
+
+    .navbar-nav {
+        justify-content: center;
+    }
+
+    .team-section {
+        padding: 20px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+    }
+}
+
+
