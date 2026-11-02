@@ -27,6 +27,3 @@ PHP, MySQL, JavaScript, HTML/CSS. Runs locally on XAMPP (Apache + MySQL).
 4. Check the database connection settings (host `localhost`, user `root`,
    empty password).
 5. Open http://localhost/coaching_platform
-
-## Screenshots
-(add 2-3 screenshots here)
