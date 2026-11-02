@@ -1,0 +1,32 @@
+# Coaching & Mentorship Platform
+
+Web application that connects coaches/mentors with people looking for guidance.
+University project for the Web Systems and Databases course, built on my own.
+
+## Features
+- Registration and login for clients, coaches and mentors
+- Coach profiles and search
+- Session booking
+- Feedback and reviews after sessions
+
+## Tech stack
+PHP, MySQL, JavaScript, HTML/CSS. Runs locally on XAMPP (Apache + MySQL).
+
+## Documentation (in this repository)
+- Requirements specification
+- Design document
+- Conceptual ER model and logical database design
+- SQL dump of the database
+- Test instructions and an example PHPUnit test
+
+## How to run locally
+1. Install XAMPP (PHP 7.4+, Apache, MySQL).
+2. Copy the `coaching_platform` folder into `C:\xampp\htdocs\`.
+3. Open http://localhost/phpmyadmin, create a database named `coaching_platform`
+   and import the SQL dump (unzip it first if needed).
+4. Check the database connection settings (host `localhost`, user `root`,
+   empty password).
+5. Open http://localhost/coaching_platform
+
+## Screenshots
+(add 2-3 screenshots here)
