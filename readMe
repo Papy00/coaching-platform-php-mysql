@@ -1,29 +1,58 @@
-# Coaching & Mentorship Platform
+# Coaching Platform – Application Web PHP & MySQL
 
-Web application that connects coaches/mentors with people looking for guidance.
-University project for the Web Systems and Databases course, built on my own.
+Application web complète de **coaching et mentorat** conçue pour mettre en relation des coachs/mentors avec des clients (gestion des profils, recherche multicritères, réservation de sessions, messagerie, visioconférences et retours d’expérience).
 
-## Features
-- Registration and login for clients, coaches and mentors
-- Coach profiles and search
-- Session booking
-- Feedback and reviews after sessions
+> **Documentation originale :** les spécifications, le document de conception UML et le schéma logique SQL sont disponibles dans le dépôt *(version originale en italien — projet universitaire)*.
 
-## Tech stack
-PHP, MySQL, JavaScript, HTML/CSS. Runs locally on XAMPP (Apache + MySQL).
+## 1. Fonctionnalités principales
+- **Gestion des profils et des rôles :** inscription et authentification sécurisée (`password_hash`) pour trois types d’utilisateurs (*client*, *coach/mentor*, *administrateur*).
+- **Recherche et réservation :** filtrage des coachs par spécialisation, disponibilité et tarifs, puis réservation de créneaux avec notification par email (`PHPMailer`).
+- **Communication et sessions :** messagerie interne entre utilisateurs et intégration prévue de visioconférences (Zoom / WebRTC).
+- **Feedback et évaluations :** dépôt de commentaires et de notes à l’issue des sessions.
 
-## Documentation (in this repository)
-- Requirements specification
-- Design document
-- Conceptual ER model and logical database design
-- SQL dump of the database
-- Test instructions and an example PHPUnit test
+## 2. Stack technique & outils
+- **Backend :** PHP 8.2 (PDO pour MySQL), Composer, `PHPMailer`.
+- **Base de données :** MySQL / MariaDB (environnement local Apache via **XAMPP** et `phpMyAdmin`).
+- **Frontend :** HTML5, CSS3, Bootstrap 5, JavaScript / jQuery.
+- **Tests :** **PHPUnit 11.4.4** (tests unitaires et d’intégration sur la couche base de données).
+- **Modélisation :** UML (diagramme de cas d’utilisation et diagramme de classes).
 
-## How to run locally
-1. Install XAMPP (PHP 7.4+, Apache, MySQL).
-2. Copy the `coaching_platform` folder into `C:\xampp\htdocs\`.
-3. Open http://localhost/phpmyadmin, create a database named `coaching_platform`
-   and import the SQL dump (unzip it first if needed).
-4. Check the database connection settings (host `localhost`, user `root`,
-   empty password).
-5. Open http://localhost/coaching_platform
+## 3. Architecture de la base de données (MySQL)
+Schéma relationnel structuré autour de **8 tables** avec clés étrangères et intégrité référentielle (`ON DELETE CASCADE`) :
+
+| Table | Rôle |
+| :--- | :--- |
+| `utente` | Comptes utilisateurs (clients, coachs, mentors) et jetons de réinitialisation |
+| `coach_mentor` | Détails du profil professionnel (expérience, tarifs, disponibilité, spécialisation) |
+| `sessione` | Suivi des sessions (date, statut, lien de visioconférence) |
+| `prenotazioni` | Réservations de créneaux et suivi d’envoi de l’email de confirmation |
+| `videochiamata` | Métadonnées des visioconférences (statut, durée, horaires) |
+| `messages` | Messagerie interne entre utilisateurs (`unread` / `read`) |
+| `feedback` | Retours qualitatifs post-session |
+| `recensioni` | Évaluations chiffrées et commentaires |
+
+## 4. Tests automatisés (PHPUnit)
+Exécution de la suite de tests sous `XAMPP` (`vendor\bin\phpunit --testdox`) :
+- **Résultat :** **8 / 8 tests réussis (100 %)**, **34 assertions** validées (`PHP 8.2.12`, `PHPUnit 11.4.4`).
+- Couverture validée : `Coach Mentor`, `Feedback`, `Messages` et `Utente` (insertion, mise à jour, suppression, date d’inscription).
+
+![Résultat des tests PHPUnit](./esempio_test_phpunit.png)
+
+## 5. Installation en local (XAMPP)
+1. Copier le dossier du projet dans `C:\xampp\htdocs\`.
+2. Démarrer **Apache** et **MySQL** depuis XAMPP, puis créer la base `coaching_platform` via `http://localhost/phpmyadmin`.
+3. Importer le script SQL de création des tables.
+4. Configurer les accès à la base dans `includes/db.php` (`host`, `db`, `user`, `pass`).
+5. Accéder à l’application depuis `http://localhost/coaching_platform/`.
+
+---
+*Projet académique réalisé dans le cadre de la licence en Ingénierie Électronique et Informatique (Université Luigi Vanvitelli).*
+```[cite: 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+
+---
+
+### 3. Sezione **About** (a destra del repository)
+* **Description:** `Application web de coaching et mentorat en PHP 8 / MySQL (XAMPP, Bootstrap 5) : spécifications, UML, schéma relationnel à 8 tables et tests automatisés PHPUnit (8/8).`[cite: 37, 38, 39, 40, 42]
+* **Topics:** `php`, `mysql`, `phpunit`, `bootstrap`, `xampp`, `uml`, `web-development`[cite: 38, 39, 40, 41, 42]
+
+Quando hai sistemato questo repository, mandami pure la **tesi di laurea**: creiamo subito il repository di punta per **Data / IA / Machine Learning** e poi chiudiamo con **README del profilo** e **LinkedIn**!
